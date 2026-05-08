@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Maestro Zapatero – Reparación Profesional de Calzado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brown-dark: #2C1A0E;
+    --brown-mid: #6B3A1F;
+    --brown-warm: #A0522D;
+    --brown-light: #C8956A;
+    --beige: #F5EDE0;
+    --beige-dark: #E8D5BB;
+    --cream: #FAF6F0;
+    --black: #1A1008;
+    --gold: #C9A84C;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+  }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--brown-dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(44, 26, 14, 0.95);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--beige);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* SECTION BASE */
+  section {
+    min-height: 100vh;
+    scroll-snap-align: start;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* ========================
+     PÁGINA 1 – PORTADA
+  ======================== */
+  #portada {
+    background: var(--brown-dark);
+    padding: 0;
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .portada-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 64px 80px 64px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .portada-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    font-weight: 500;
+  }
+
+  .portada-tag::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .portada-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5.5vw, 5.2rem);
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 24px;
+    font-weight: 900;
+  }
+
+  .portada-title em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .portada-subtitle {
+    font-size: 1.05rem;
+    color: var(--beige-dark);
+    line-height: 1.7;
+    max-width: 400px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gold);
+    color: var(--brown-dark);
+    padding: 16px 36px;
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--cream);
+    transform: translateX(4px);
+  }
+
+  .btn-primary svg { transition: transform 0.3s; }
+  .btn-primary:hover svg { transform: translateX(4px); }
+
+  .portada-right {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    /* Desktop: ocupa toda la altura de la sección */
+    min-height: 100vh;
+  }
+
+  .antes-despues {
+    display: flex;
+    height: 100%;
+    position: relative;
+    /* Aseguramos que tenga altura mínima también */
+    min-height: 100%;
+  }
+
+  .ad-panel {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 48px;
+  }
+
+  .ad-panel-antes {
+    background: linear-gradient(160deg, #3d2410 0%, #1a0a04 100%);
+  }
+
+  .ad-panel-despues {
+    background: linear-gradient(160deg, #6b3a1f 0%, #a0522d 100%);
+  }
+
+  .shoe-visual {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0; left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  /* Zapato SVG artístico – Antes */
+  .shoe-before {
+    opacity: 0.6;
+    filter: grayscale(0.8) sepia(0.3);
+  }
+
+  .shoe-after {
+    filter: drop-shadow(0 8px 32px rgba(201,168,76,0.4));
+  }
+
+  .ad-label {
+    position: relative;
+    z-index: 2;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    font-weight: 600;
+  }
+
+  .ad-panel-antes .ad-label {
+    background: rgba(255,255,255,0.1);
+    color: var(--beige-dark);
+  }
+
+  .ad-panel-despues .ad-label {
+    background: var(--gold);
+    color: var(--brown-dark);
+  }
+
+  .divider-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: var(--gold);
+    z-index: 10;
+  }
+
+  .divider-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--brown-dark);
+    z-index: 11;
+    letter-spacing: 0.5px;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 32px;
+    left: 64px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--beige-dark);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* ========================
+     PÁGINA 2 – SERVICIOS
+  ======================== */
+  #servicios {
+    background: var(--beige);
+    padding: 100px 64px;
+    align-items: center;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--brown-warm);
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .section-tag::before, .section-tag::after {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--brown-light);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    color: var(--brown-dark);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .section-title em {
+    color: var(--brown-warm);
+    font-style: italic;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    width: 100%;
+    max-width: 1100px;
+  }
+
+  .service-card {
+    background: var(--cream);
+    border: 1px solid var(--beige-dark);
+    padding: 48px 32px;
+    text-align: center;
+    position: relative;
+    transition: all 0.4s ease;
+    cursor: default;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 64px rgba(44,26,14,0.12);
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 72px;
+    height: 72px;
+    background: var(--beige);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 28px;
+    font-size: 2rem;
+    transition: all 0.4s;
+    border: 2px solid var(--beige-dark);
+  }
+
+  .service-card:hover .service-icon {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: rotate(-5deg) scale(1.1);
+  }
+
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--brown-dark);
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+
+  .service-desc {
+    font-size: 0.85rem;
+    color: var(--brown-mid);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .service-price {
+    margin-top: 24px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: var(--brown-warm);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  /* ========================
+     PÁGINA 3 – POR QUÉ ELEGIRNOS
+  ======================== */
+  #porque {
+    background: var(--brown-dark);
+    padding: 100px 64px;
+    flex-direction: row;
+    align-items: center;
+    gap: 80px;
+  }
+
+  .porque-left {
+    flex: 1;
+    max-width: 480px;
+  }
+
+  .porque-left .section-tag { color: var(--gold); }
+  .porque-left .section-tag::before,
+  .porque-left .section-tag::after { background: var(--brown-mid); }
+
+  .porque-left .section-title { color: var(--cream); }
+  .porque-left .section-title em { color: var(--gold); }
+
+  .porque-desc {
+    margin-top: 24px;
+    font-size: 1rem;
+    color: var(--beige-dark);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .texture-box {
+    margin-top: 48px;
+    padding: 32px;
+    border: 1px solid var(--brown-mid);
+    position: relative;
+  }
+
+  .texture-box::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    color: var(--gold);
+    opacity: 0.2;
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    line-height: 1;
+  }
+
+  .texture-box p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--beige);
+    line-height: 1.6;
+  }
+
+  .porque-right {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .benefit-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 40px 32px;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .benefit-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--gold);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.4s ease;
+  }
+
+  .benefit-card:hover {
+    background: rgba(201, 168, 76, 0.07);
+    transform: translateY(-4px);
+  }
+
+  .benefit-card:hover::after { transform: scaleY(1); }
+
+  .benefit-icon-wrap {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .benefit-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--cream);
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+
+  .benefit-text {
+    font-size: 0.85rem;
+    color: var(--beige-dark);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ========================
+     PÁGINA 4 – TESTIMONIOS
+  ======================== */
+  #testimonios {
+    background: var(--cream);
+    padding: 100px 64px;
+    align-items: center;
+  }
+
+  .testimonials-wrap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 64px;
+  }
+
+  .testimonial-card {
+    background: var(--white);
+    border: 1px solid var(--beige-dark);
+    padding: 48px 36px;
+    position: relative;
+    transition: all 0.4s;
+  }
+
+  .testimonial-card:hover {
+    box-shadow: 0 24px 64px rgba(44,26,14,0.1);
+    transform: translateY(-6px);
+  }
+
+  .t-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    line-height: 0.6;
+    margin-bottom: 24px;
+    opacity: 0.6;
+  }
+
+  .t-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--brown-dark);
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .t-stars {
+    color: var(--gold);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  .t-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-top: 1px solid var(--beige-dark);
+    padding-top: 20px;
+  }
+
+  .t-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    flex-shrink: 0;
+  }
+
+  .t-avatar-1 { background: #E8C49A; color: var(--brown-dark); }
+  .t-avatar-2 { background: #C8956A; color: var(--cream); }
+  .t-avatar-3 { background: #6B3A1F; color: var(--gold); }
+
+  .t-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--brown-dark);
+  }
+
+  .t-detail {
+    font-size: 0.8rem;
+    color: var(--brown-light);
+    font-weight: 300;
+    margin-top: 3px;
+  }
+
+  .t-badge {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: var(--beige);
+    padding: 6px 14px;
+    font-size: 0.68rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--brown-warm);
+    font-weight: 600;
+  }
+
+  .rating-bar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .rating-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--brown-dark);
+    line-height: 1;
+  }
+
+  .rating-info small {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--brown-light);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  /* ========================
+     PÁGINA 5 – CONTACTO
+  ======================== */
+  #contacto {
+    background: var(--brown-mid);
+    padding: 0;
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .contacto-left {
+    flex: 1.2;
+    background: var(--brown-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contacto-left::before {
+    content: '👞';
+    font-size: 22rem;
+    position: absolute;
+    right: -60px;
+    bottom: -40px;
+    opacity: 0.04;
+    line-height: 1;
+  }
+
+  .cta-tag {
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .cta-tag::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    color: var(--cream);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .cta-title span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .cta-subtitle {
+    font-size: 1rem;
+    color: var(--beige-dark);
+    line-height: 1.7;
+    max-width: 380px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gold);
+    color: var(--brown-dark);
+    padding: 18px 40px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+    width: fit-content;
+    margin-bottom: 20px;
+  }
+
+  .btn-gold:hover {
+    background: var(--cream);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    color: var(--beige);
+    padding: 16px 36px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: 1px solid rgba(255,255,255,0.25);
+    cursor: pointer;
+    width: fit-content;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .contacto-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 56px;
+    gap: 0;
+  }
+
+  .contact-info-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--cream);
+    margin-bottom: 40px;
+    font-weight: 700;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.3s;
+  }
+
+  .contact-item:hover { padding-left: 8px; }
+  .contact-item:last-child { border-bottom: none; }
+
+  .contact-icon-box {
+    width: 52px;
+    height: 52px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .contact-item:hover .contact-icon-box {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .contact-label {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--brown-light);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .contact-value {
+    font-size: 1.05rem;
+    color: var(--cream);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .contact-value a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .hours-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 20px;
+    margin-top: 8px;
+  }
+
+  .hours-day {
+    font-size: 0.85rem;
+    color: var(--beige-dark);
+    font-weight: 300;
+  }
+
+  .hours-time {
+    font-size: 0.85rem;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* FOOTER BAR */
+  .footer-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(44,26,14,0.98);
+    padding: 12px 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 99;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .footer-bar span {
+    font-size: 0.75rem;
+    color: rgba(245,237,224,0.5);
+    letter-spacing: 1px;
+  }
+
+  .footer-dots {
+    display: flex;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--brown-mid);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .dot.active { background: var(--gold); transform: scale(1.3); }
+
+  /* DECORATIVE ELEMENTS */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .ornament-line {
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .ornament-diamond {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* FADE IN ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.25s; }
+  .delay-3 { animation-delay: 0.4s; }
+  .delay-4 { animation-delay: 0.55s; }
+
+  /* Shoe illustrations */
+  .shoe-illust {
+    width: 85%;
+    max-width: 220px;
+    height: auto;
+  }
+
+  /* ========================
+     RESPONSIVE
+  ======================== */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+
+    /* --- PORTADA MÓVIL --- */
+    #portada {
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .portada-left {
+      flex: none;
+      padding: 90px 28px 36px;
+    }
+
+    /* El panel derecho (zapatos) ocupa todo el ancho
+       y una altura generosa para que se vean bien */
+    .portada-right {
+      flex: none;
+      width: 100%;
+      height: 55vw;       /* proporcional al ancho del móvil */
+      min-height: 220px;  /* mínimo absoluto para pantallas muy pequeñas */
+      max-height: 380px;  /* tope para tablets grandes */
+    }
+
+    /* Los paneles antes/después llenan el contenedor */
+    .antes-despues {
+      height: 100%;
+      min-height: 100%;
+    }
+
+    .ad-panel {
+      min-height: 100%;
+    }
+
+    /* El SVG del zapato más grande en móvil */
+    .shoe-illust {
+      width: 80%;
+      max-width: 180px;
+    }
+
+    /* El padding inferior del label en móvil */
+    .ad-panel {
+      padding-bottom: 28px;
+    }
+
+    #servicios, #testimonios { padding: 80px 24px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-wrap { grid-template-columns: 1fr; max-width: 480px; }
+
+    #porque { flex-direction: column; padding: 80px 24px; gap: 48px; }
+    .porque-right { grid-template-columns: 1fr 1fr; }
+    .porque-left { max-width: 100%; }
+
+    #contacto { flex-direction: column; }
+    .contacto-left, .contacto-right { padding: 60px 28px; }
+
+    .footer-bar { padding: 12px 24px; }
+    .section-title { font-size: 2.2rem; }
+
+    .scroll-indicator { left: 28px; bottom: 20px; }
+  }
+
+  @media (max-width: 540px) {
+    .services-grid, .porque-right { grid-template-columns: 1fr; }
+
+    /* Pantallas muy pequeñas: zapato todavía más visible */
+    .portada-right {
+      height: 60vw;
+      min-height: 200px;
+    }
+
+    .shoe-illust {
+      width: 90%;
+      max-width: 160px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">El Maestro Zapatero</div>
+  <ul class="nav-links">
+    <li><a href="#portada">Inicio</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#porque">Nosotros</a></li>
+    <li><a href="#testimonios">Reseñas</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- ======================== PÁGINA 1 – PORTADA ======================== -->
+<section id="portada">
+  <div class="portada-left">
+    <div class="portada-tag fade-up">Desde 2014 y · Artesanos del Calzado</div>
+
+    <h1 class="portada-title fade-up delay-1">
+      Dale nueva <em>vida</em><br>a tus zapatos
+    </h1>
+
+    <p class="portada-subtitle fade-up delay-2">
+      Reparación profesional, rápida y económica. Devolvemos el brillo y la firmeza a tu calzado favorito con técnicas artesanales y materiales de primera calidad.
+    </p>
+
+    <a href="#contacto" class="btn-primary fade-up delay-3">
+      Visítanos hoy
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+    <div class="scroll-indicator fade-up delay-4">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      Descubre más
+    </div>
+  </div>
+
+  <div class="portada-right">
+    <div class="antes-despues">
+      <!-- ANTES -->
+      <div class="ad-panel ad-panel-antes">
+        <div class="shoe-visual">
+          <svg class="shoe-illust shoe-before" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="120" cy="130" rx="110" ry="18" fill="rgba(0,0,0,0.15)"/>
+            <path d="M20 110 Q40 60 90 50 L160 48 Q200 48 215 70 L220 95 Q222 110 210 118 L30 120 Q18 118 20 110Z" fill="#4a3020"/>
+            <path d="M30 118 L210 116 Q220 112 220 100 L218 85 Q200 55 160 52 L90 54 Q45 62 25 108Z" fill="#5c3d28"/>
+            <path d="M88 50 L92 20 Q95 10 110 8 L145 7 Q160 8 163 20 L163 50Z" fill="#3d2510"/>
+            <path d="M92 20 Q95 12 110 10 L145 10 Q158 11 161 20 L161 48 L90 50Z" fill="#4a2e18"/>
+            <path d="M100 30 Q120 28 140 32" stroke="#2a1508" stroke-width="2" opacity="0.6"/>
+            <path d="M95 38 Q115 35 135 39" stroke="#2a1508" stroke-width="1.5" opacity="0.5"/>
+            <path d="M50 80 Q90 75 130 80" stroke="#2a1508" stroke-width="1.5" opacity="0.4"/>
+            <path d="M20 112 L210 110 L215 118 L25 122Z" fill="#2a1508"/>
+            <path d="M20 112 L60 108 L60 122 L20 122Z" fill="#1a0a04"/>
+            <path d="M100 48 Q105 40 115 38 Q125 40 130 48" stroke="#8B7355" stroke-width="2" fill="none" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="ad-label">Antes</div>
+      </div>
+
+      <div class="divider-line">
+        <div class="divider-circle">VS</div>
+      </div>
+
+      <!-- DESPUÉS -->
+      <div class="ad-panel ad-panel-despues">
+        <div class="shoe-visual">
+          <svg class="shoe-illust shoe-after" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="120" cy="132" rx="108" ry="14" fill="rgba(0,0,0,0.2)"/>
+            <path d="M20 110 Q40 60 90 50 L160 48 Q200 48 215 70 L220 95 Q222 110 210 118 L30 120 Q18 118 20 110Z" fill="#8B4513"/>
+            <path d="M30 118 L210 116 Q220 112 220 100 L218 85 Q200 55 160 52 L90 54 Q45 62 25 108Z" fill="#A0522D"/>
+            <path d="M80 70 Q110 62 150 68" stroke="rgba(255,220,150,0.35)" stroke-width="8" stroke-linecap="round"/>
+            <path d="M90 80 Q120 73 155 78" stroke="rgba(255,220,150,0.2)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M88 50 L92 20 Q95 10 110 8 L145 7 Q160 8 163 20 L163 50Z" fill="#6B3A1F"/>
+            <path d="M92 20 Q95 12 110 10 L145 10 Q158 11 161 20 L161 48 L90 50Z" fill="#7D4520"/>
+            <path d="M100 15 Q120 12 140 16" stroke="rgba(255,220,150,0.25)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M20 112 L210 110 L215 118 L25 122Z" fill="#2C1810"/>
+            <path d="M20 112 L60 108 L60 122 L20 122Z" fill="#1a0d06"/>
+            <path d="M100 48 Q105 38 115 36 Q125 38 130 48" stroke="#F5EDE0" stroke-width="2.5" fill="none"/>
+            <path d="M104 42 L126 42" stroke="#F5EDE0" stroke-width="1.5"/>
+            <circle cx="116" cy="35" r="3.5" fill="#C9A84C"/>
+          </svg>
+        </div>
+        <div class="ad-label">Después</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== PÁGINA 2 – SERVICIOS ======================== -->
+<section id="servicios">
+  <div class="section-header">
+    <div class="section-tag">Lo que hacemos</div>
+    <h2 class="section-title">Nuestros <em>servicios</em></h2>
+    <div class="ornament" style="max-width:300px;margin:20px auto 0;">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line"></div>
+    </div>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon">👟</div>
+      <div class="service-name">Reparación de Suelas</div>
+      <div class="service-desc">Reponemos y reforzamos la suela con materiales de alta resistencia para que tus zapatos duren muchos años más.</div>
+      <div class="service-price">Desde $8.00</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">👠</div>
+      <div class="service-name">Cambio de Tacones</div>
+      <div class="service-desc">Reemplazamos tacones desgastados con piezas de precisión. Zapatos de dama y caballero, todos los estilos.</div>
+      <div class="service-price">Desde $6.00</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <div class="service-name">Restauración de Cuero</div>
+      <div class="service-desc">Tratamos, hidratamos y renovamos el cuero dañado o descolorido, devolviéndole su aspecto original.</div>
+      <div class="service-price">Desde $15.00</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🧴</div>
+      <div class="service-name">Limpieza Profunda</div>
+      <div class="service-desc">Limpieza integral con productos especializados. Eliminamos manchas, hongos y malos olores de forma efectiva.</div>
+      <div class="service-price">Desde $5.00</div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:56px;text-align:center;">
+    <div class="ornament" style="max-width:200px;margin:0 auto 24px;">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line"></div>
+    </div>
+    <p style="font-size:0.85rem;color:var(--brown-light);letter-spacing:1px;font-weight:300;">Todos los servicios incluyen garantía de 30 días · Materiales originales</p>
+  </div>
+</section>
+
+<!-- ======================== PÁGINA 3 – POR QUÉ ELEGIRNOS ======================== -->
+<section id="porque">
+  <div class="porque-left">
+    <div class="section-tag">Nuestra promesa</div>
+    <h2 class="section-title">¿Por qué <em>elegirnos?</em></h2>
+    <p class="porque-desc">
+      Más de 35 años reparando zapatos en nuestra comunidad. No somos solo una zapatería — somos artesanos comprometidos con darle una segunda vida al calzado que aprecias.
+    </p>
+    <div class="texture-box">
+      <p>Cada zapato que entra por nuestra puerta recibe el mismo cuidado que le daríamos a los nuestros.</p>
+    </div>
+  </div>
+
+  <div class="porque-right">
+
+    <div class="benefit-card">
+      <span class="benefit-icon-wrap">🏆</span>
+      <div class="benefit-title">Calidad Artesanal</div>
+      <div class="benefit-text">Técnicas tradicionales y materiales premium. Cada costura y cada pegada es supervisada por maestros zapateros.</div>
+    </div>
+
+    <div class="benefit-card">
+      <span class="benefit-icon-wrap">💰</span>
+      <div class="benefit-title">Precios Accesibles</div>
+      <div class="benefit-text">Reparar siempre sale más económico que comprar nuevo. Ofrecemos presupuesto sin compromiso antes de cada trabajo.</div>
+    </div>
+
+    <div class="benefit-card">
+      <span class="benefit-icon-wrap">⚡</span>
+      <div class="benefit-title">Entrega Rápida</div>
+      <div class="benefit-text">La mayoría de reparaciones listas en 24 horas. Servicio express disponible para cuando no puede esperar.</div>
+    </div>
+
+    <div class="benefit-card">
+      <span class="benefit-icon-wrap">🤝</span>
+      <div class="benefit-title">Atención Personalizada</div>
+      <div class="benefit-text">Te asesoramos sobre el mejor tratamiento para tu calzado. Cada cliente es único y merece una solución a medida.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======================== PÁGINA 4 – TESTIMONIOS ======================== -->
+<section id="testimonios">
+  <div class="section-header">
+    <div class="section-tag">Lo que dicen nuestros clientes</div>
+    <h2 class="section-title">Palabras que nos <em>inspiran</em></h2>
+    <div class="ornament" style="max-width:300px;margin:20px auto 0;">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line"></div>
+    </div>
+  </div>
+
+  <div class="testimonials-wrap">
+
+    <div class="testimonial-card">
+      <div class="t-badge">Cliente fiel</div>
+      <div class="t-quote">"</div>
+      <p class="t-text">Llevé mis botas favoritas que ya parecían tirar a la basura. En 48 horas las recibí como si fueran nuevas. ¡El cuero quedó espectacular! No voy a ningún otro lugar.</p>
+      <div class="t-stars">★★★★★</div>
+      <div class="t-author">
+        <div class="t-avatar t-avatar-1">M</div>
+        <div>
+          <div class="t-name">María González</div>
+          <div class="t-detail">Restauración de cuero · Hace 2 semanas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="t-badge">Recomendado</div>
+      <div class="t-quote">"</div>
+      <p class="t-text">Llevé tres pares con suelas completamente destruidas. El precio fue muy razonable y el trabajo quedó perfecto. Lo recomiendo a todos en el trabajo. ¡Gracias maestro!</p>
+      <div class="t-stars">★★★★★</div>
+      <div class="t-author">
+        <div class="t-avatar t-avatar-2">C</div>
+        <div>
+          <div class="t-name">Carlos Mendoza</div>
+          <div class="t-detail">Reparación de suelas · Hace 1 mes</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="t-badge">5 años de cliente</div>
+      <div class="t-quote">"</div>
+      <p class="t-text">La atención es excepcional. Te explican exactamente qué harán antes de empezar. Mis tacones de novia quedaron impecables. Un servicio de verdad artesanal y con corazón.</p>
+      <div class="t-stars">★★★★★</div>
+      <div class="t-author">
+        <div class="t-avatar t-avatar-3">A</div>
+        <div>
+          <div class="t-name">Ana Rodríguez</div>
+          <div class="t-detail">Cambio de tacones · Hace 3 semanas</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="rating-bar" style="margin-top:48px;justify-content:center;">
+    <div class="rating-num">4.9</div>
+    <div class="rating-info">
+      <div style="color:var(--gold);font-size:1rem;letter-spacing:3px;">★★★★★</div>
+      <small>Basado en +320 reseñas verificadas</small>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== PÁGINA 5 – CONTACTO ======================== -->
+<section id="contacto">
+
+  <div class="contacto-left">
+    <div class="cta-tag">Estamos aquí para ayudarte</div>
+    <h2 class="cta-title">No tires tus<br>zapatos, <span>¡repáralos!</span></h2>
+    <p class="cta-subtitle">
+      Cada par de zapatos tiene historia. Ayúdanos a seguir escribiéndola. Visítanos, escríbenos o llámanos hoy mismo.
+    </p>
+    <a href="https://wa.me/+5804142661241" class="btn-gold">
+      💬 Escribir por WhatsApp
+    </a>
+    <a href="https://www.google.com/maps/place/Mercado+Cesar+Nieves/@10.6036298,-67.0242897,19.25z/data=!4m6!3m5!1s0x8c2a67f65bdb7c05:0x84515ab07201eaa7!8m2!3d10.6034179!4d-67.0241039!16s%2Fg%2F11tcnm4c52?entry=ttu&g_ep=EgoyMDI2MDUwNi4wIKXMDSoASAFQAw%3D%3D" class="btn-outline">
+      📍 Cómo llegar
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+    </a>
+  </div>
+
+  <div class="contacto-right">
+    <div class="contact-info-title">Encuéntranos</div>
+
+    <div class="contact-item">
+      <div class="contact-icon-box">📞</div>
+      <div>
+        <div class="contact-label">Teléfono</div>
+        <div class="contact-value"><a href="tel:+5804142661241">(+58) 0414-2661241</a></div>
+        <div class="contact-value" style="font-size:0.85rem;color:var(--beige-dark);margin-top:4px;font-weight:300;">Llamadas y WhatsApp</div>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-icon-box">📍</div>
+      <div>
+        <div class="contact-label">Dirección</div>
+        <div class="contact-value">Mercado comunitario de cesar nieves catia la mar estado la Guaria<br><span style="font-size:0.88rem;color:var(--beige-dark);font-weight:300;">Col. Centro · La Guaria</span></div>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-icon-box">🕐</div>
+      <div>
+        <div class="contact-label">Horario de atención</div>
+        <div class="hours-grid" style="margin-top:8px;">
+          <span class="hours-day">Lun – Sab</span>
+          <span class="hours-time">9:00 AM – 7:00 PM</span>
+          <span class="hours-day">Sábados</span>
+          <span class="hours-time">9:00 AM – 4:00 PM</span>
+          <span class="hours-day">Domingos</span>
+          <span class="hours-time" style="color:var(--brown-light);">Cerrado</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="contact-icon-box">✉️</div>
+      <div>
+        <div class="contact-label">Correo electrónico</div>
+        <div class="contact-value"><a href="mailto:mivaleria1601@gmail.com">mivaleria1601@gmail.com</a></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER BAR -->
+<div class="footer-bar">
+  <span>© 2025 El Maestro Zapatero · Hecho con ❤️ artesanal</span>
+  <div class="footer-dots" id="dots">
+    <div class="dot active" onclick="scrollToSection(0)" title="Portada"></div>
+    <div class="dot" onclick="scrollToSection(1)" title="Servicios"></div>
+    <div class="dot" onclick="scrollToSection(2)" title="Por qué elegirnos"></div>
+    <div class="dot" onclick="scrollToSection(3)" title="Testimonios"></div>
+    <div class="dot" onclick="scrollToSection(4)" title="Contacto"></div>
+  </div>
+</div>
+
+<script>
+  const sections = ['portada','servicios','porque','testimonios','contacto'];
+  const dots = document.querySelectorAll('.dot');
+
+  function scrollToSection(index) {
+    document.getElementById(sections[index]).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function updateDots() {
+    const scrollY = window.scrollY;
+    const windowH = window.innerHeight;
+    let active = 0;
+    sections.forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (el && scrollY >= el.offsetTop - windowH / 2) active = i;
+    });
+    dots.forEach((d, i) => d.classList.toggle('active', i === active));
+  }
+
+  window.addEventListener('scroll', updateDots);
+
+  // Intersection Observer for fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.service-card, .benefit-card, .testimonial-card, .contact-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
